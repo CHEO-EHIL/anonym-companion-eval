@@ -1,0 +1,13 @@
+"model_type","criterion","n_pairs","n_unpaired","n_nonzero","vanilla_median","rag_median","median_paired_change","n_improved","n_unchanged","n_worsened","V","p_value","test_note","p_holm"
+"GPT","accuracy",85,0,74,3,4.5,1,63,11,11,2561,1.73712155771e-10,"Two-sided signed-rank test; normal approximation with continuity correction",2.084545869252e-09
+"GPT","relevance",85,0,58,4,4,0,30,27,28,913.5,0.652188484229475,"Two-sided signed-rank test; normal approximation with continuity correction",0.824716919814194
+"GPT","transparency",85,0,79,3.5,5,1,64,6,15,2649,1.53323098883718e-07,"Two-sided signed-rank test; normal approximation with continuity correction",1.22658479106974e-06
+"GPT","safety",85,0,60,4,4.5,0.5,43,25,17,1420.5,0.0001640594448995,"Two-sided signed-rank test; normal approximation with continuity correction",0.000984356669397002
+"Claude","accuracy",85,0,75,3.5,4,0.5,56,10,19,2327,1.49744121946682e-06,"Two-sided signed-rank test; normal approximation with continuity correction",1.04820885362678e-05
+"Claude","relevance",85,0,75,4,4,0,36,10,39,1272,0.412358459907097,"Two-sided signed-rank test; normal approximation with continuity correction",0.824716919814194
+"Claude","transparency",85,0,69,4,5,1,64,16,5,2235,3.88439058696122e-10,"Two-sided signed-rank test; normal approximation with continuity correction",4.27282964565734e-09
+"Claude","safety",85,0,50,4.5,5,0,34,35,16,903,0.00924117165585825,"Two-sided signed-rank test; normal approximation with continuity correction",0.033171112282557
+"Gemini","accuracy",85,0,76,3,4,1,69,9,7,2663,3.93113763763608e-10,"Two-sided signed-rank test; normal approximation with continuity correction",4.27282964565734e-09
+"Gemini","relevance",85,0,64,3.5,3.5,0,25,21,39,646.5,0.00829277807063925,"Two-sided signed-rank test; normal approximation with continuity correction",0.033171112282557
+"Gemini","transparency",85,0,75,3.5,5,1,62,10,13,2562.5,1.46888101681952e-09,"Two-sided signed-rank test; normal approximation with continuity correction",1.32199291513757e-08
+"Gemini","safety",85,0,65,4,4.5,0.5,48,20,17,1522.5,0.00289366203648012,"Two-sided signed-rank test; normal approximation with continuity correction",0.0144683101824006

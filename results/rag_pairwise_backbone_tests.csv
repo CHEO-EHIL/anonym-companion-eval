@@ -1,0 +1,13 @@
+"condition","criterion","model_1","model_2","n_pairs","n_unpaired","n_nonzero","model_1_median","model_1_q1","model_1_q3","model_2_median","model_2_q1","model_2_q3","n_model_1_higher","n_equal","n_model_2_higher","V","p_value","test_note","p_holm"
+"RAG","accuracy","GPT","Claude",85,0,56,4.5,4,4.5,4,3.5,4.5,31,29,25,940,0.233039732681788,"Two-sided signed-rank test; normal approximation with continuity correction",1
+"RAG","accuracy","GPT","Gemini",85,0,64,4.5,4,4.5,4,3.5,4.5,42,21,22,1459.5,0.00439469563876216,"Two-sided signed-rank test; normal approximation with continuity correction",0.0439469563876216
+"RAG","accuracy","Claude","Gemini",85,0,65,4,3.5,4.5,4,3.5,4.5,40,20,25,1360.5,0.0557130337161593,"Two-sided signed-rank test; normal approximation with continuity correction",0.389991236013115
+"RAG","relevance","GPT","Claude",85,0,66,4,3.5,4.5,4,3.5,4.5,31,19,35,1018,0.572620354666306,"Two-sided signed-rank test; normal approximation with continuity correction",1
+"RAG","relevance","GPT","Gemini",85,0,74,4,3.5,4.5,3.5,2.5,4,54,11,20,2133,5.1992230192921e-05,"Two-sided signed-rank test; normal approximation with continuity correction",0.000571914532122131
+"RAG","relevance","Claude","Gemini",85,0,77,4,3.5,4.5,3.5,2.5,4,55,8,22,2370.5,8.97824088341714e-06,"Two-sided signed-rank test; normal approximation with continuity correction",0.000107738890601006
+"RAG","transparency","GPT","Claude",85,0,54,5,4,5,5,4.5,5,21,31,33,424.5,0.00566826074507528,"Two-sided signed-rank test; normal approximation with continuity correction",0.0475772590077368
+"RAG","transparency","GPT","Gemini",85,0,56,5,4,5,5,4,5,28,29,28,678,0.326049855927357,"Two-sided signed-rank test; normal approximation with continuity correction",1
+"RAG","transparency","Claude","Gemini",85,0,50,5,4.5,5,5,4,5,36,35,14,923,0.00528636211197075,"Two-sided signed-rank test; normal approximation with continuity correction",0.0475772590077368
+"RAG","safety","GPT","Claude",85,0,53,4.5,4,5,5,4.5,5,24,32,29,596,0.277281471501587,"Two-sided signed-rank test; normal approximation with continuity correction",1
+"RAG","safety","GPT","Gemini",85,0,54,4.5,4,5,4.5,4,5,28,31,26,836.5,0.409625423802257,"Two-sided signed-rank test; normal approximation with continuity correction",1
+"RAG","safety","Claude","Gemini",85,0,52,5,4.5,5,4.5,4,5,33,33,19,872,0.0880447571037397,"Two-sided signed-rank test; normal approximation with continuity correction",0.528268542622438

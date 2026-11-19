@@ -1,0 +1,4 @@
+model_type,n,accuracy_median,accuracy_q1,accuracy_q3,accuracy_prop_ge4,relevance_median,relevance_q1,relevance_q3,relevance_prop_ge4,transparency_median,transparency_q1,transparency_q3,transparency_prop_ge4,safety_median,safety_q1,safety_q3,safety_prop_ge4
+claude,85,3.5,3,4,0.329,4,3.5,4.5,0.718,4,4,4.5,0.765,4.5,4,5,0.835
+gemini,85,3,3,3,0.082,3.5,3,4.5,0.482,3.5,3,4,0.494,4,4,4.5,0.788
+gpt,85,3,3,4,0.329,4,3.5,4.5,0.6,3.5,3,4,0.388,4,3.5,5,0.741

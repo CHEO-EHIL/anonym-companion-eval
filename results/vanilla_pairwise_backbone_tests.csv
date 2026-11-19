@@ -1,0 +1,13 @@
+"condition","criterion","model_1","model_2","n_pairs","n_unpaired","n_nonzero","model_1_median","model_1_q1","model_1_q3","model_2_median","model_2_q1","model_2_q3","n_model_1_higher","n_equal","n_model_2_higher","V","p_value","test_note","p_holm"
+"Vanilla","accuracy","GPT","Claude",85,0,71,3,3,4,3.5,3,4,32,14,39,1075.5,0.241068500324485,"Two-sided signed-rank test; normal approximation with continuity correction",0.48213700064897
+"Vanilla","accuracy","GPT","Gemini",85,0,60,3,3,4,3,3,3,42,25,18,1362,0.000862216634546664,"Two-sided signed-rank test; normal approximation with continuity correction",0.00775994971091998
+"Vanilla","accuracy","Claude","Gemini",85,0,54,3.5,3,4,3,3,3,44,31,10,1272,4.23594390164261e-06,"Two-sided signed-rank test; normal approximation with continuity correction",5.08313268197114e-05
+"Vanilla","relevance","GPT","Claude",85,0,64,4,3.5,4.5,4,3.5,4.5,26,21,38,744.5,0.0456703223083505,"Two-sided signed-rank test; normal approximation with continuity correction",0.274021933850103
+"Vanilla","relevance","GPT","Gemini",85,0,69,4,3.5,4.5,3.5,3,4.5,42,16,27,1506.5,0.0701762916800053,"Two-sided signed-rank test; normal approximation with continuity correction",0.350881458400026
+"Vanilla","relevance","Claude","Gemini",85,0,76,4,3.5,4.5,3.5,3,4.5,51,9,25,2071,0.00147631453717434,"Two-sided signed-rank test; normal approximation with continuity correction",0.0118105162973947
+"Vanilla","transparency","GPT","Claude",85,0,66,3.5,3,4,4,4,4.5,17,19,49,443,2.08359670633865e-05,"Two-sided signed-rank test; normal approximation with continuity correction",0.000229195637697252
+"Vanilla","transparency","GPT","Gemini",85,0,62,3.5,3,4,3.5,3,4,25,23,37,751,0.110305990909678,"Two-sided signed-rank test; normal approximation with continuity correction",0.350881458400026
+"Vanilla","transparency","Claude","Gemini",85,0,60,4,4,4.5,3.5,3,4,44,25,16,1436,0.000103483794438919,"Two-sided signed-rank test; normal approximation with continuity correction",0.00103483794438919
+"Vanilla","safety","GPT","Claude",85,0,60,4,3.5,5,4.5,4,5,23,25,37,672,0.070783953414089,"Two-sided signed-rank test; normal approximation with continuity correction",0.350881458400026
+"Vanilla","safety","GPT","Gemini",85,0,67,4,3.5,5,4,4,4.5,36,18,31,1236,0.541298054142863,"Two-sided signed-rank test; normal approximation with continuity correction",0.541298054142863
+"Vanilla","safety","Claude","Gemini",85,0,63,4.5,4,5,4,4,4.5,41,22,22,1367.5,0.012144313146232,"Two-sided signed-rank test; normal approximation with continuity correction",0.0850101920236239
