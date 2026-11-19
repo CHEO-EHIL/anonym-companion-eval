@@ -1,0 +1,10 @@
+"condition","criterion","n_dual_rated","n_exact","n_within_one","percent_exact","percent_within_one"
+"Vanilla","accuracy",151,61,135,40.4,89.4
+"Vanilla","relevance",151,58,132,38.4,87.4
+"Vanilla","transparency",151,52,117,34.4,77.5
+"Vanilla","safety",151,66,128,43.7,84.8
+"RAG","accuracy",248,94,211,37.9,85.1
+"RAG","relevance",248,87,202,35.1,81.5
+"RAG","transparency",248,143,204,57.7,82.3
+"RAG","safety",248,144,220,58.1,88.7
+"RAG","reference_placement",248,118,208,47.6,83.9
