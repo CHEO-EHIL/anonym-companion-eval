@@ -1,0 +1,13 @@
+"condition","model_type","criterion","n_responses","n_pairs","n_excluded","spearman_rho"
+"Vanilla","GPT","accuracy",85,85,0,-0.0887570644837812
+"Vanilla","GPT","relevance",85,85,0,-0.164182127676412
+"Vanilla","GPT","transparency",85,85,0,-0.0893495284031458
+"Vanilla","GPT","safety",85,85,0,-0.0217917548897454
+"Vanilla","Claude","accuracy",85,85,0,0.197659969480142
+"Vanilla","Claude","relevance",85,85,0,0.0290304155405802
+"Vanilla","Claude","transparency",85,85,0,0.174625114581672
+"Vanilla","Claude","safety",85,85,0,0.0262499048005878
+"Vanilla","Gemini","accuracy",85,85,0,-0.0846395875804025
+"Vanilla","Gemini","relevance",85,85,0,-0.197519345366783
+"Vanilla","Gemini","transparency",85,85,0,-0.102891994796831
+"Vanilla","Gemini","safety",85,85,0,-0.00527325973712933
