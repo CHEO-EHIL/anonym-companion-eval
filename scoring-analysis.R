@@ -896,3 +896,231 @@ write.csv(
   backbone_tests_rag,
   paste0(path_output, "rag_pairwise_backbone_tests.csv"), row.names = FALSE
 )
+
+# Difficulty-quality comparisons within each condition ---------------------------
+
+correlate_difficulty <- function(response_scores,
+                                 difficulty_scores,
+                                 condition_label) {
+  
+  criteria <- c("accuracy", "relevance", "transparency", "safety")
+  backbones <- c("GPT", "Claude", "Gemini")
+  required <- c("question_id", "model_type", criteria)
+  
+  # Validate required columns
+  if (!all(required %in% names(response_scores)) ||
+      !all(c("question_id", "median_difficulty") %in%
+           names(difficulty_scores))) {
+    stop("Missing required columns for ", condition_label, ".")
+  }
+  
+  dat <- as.data.frame(response_scores[, required])
+  
+  difficulty <- as.data.frame(
+    difficulty_scores[, c("question_id", "median_difficulty")]
+  )
+  
+  dat$question_id <- as.character(dat$question_id)
+  difficulty$question_id <- as.character(difficulty$question_id)
+  
+  dat$model_type <- backbones[
+    match(tolower(as.character(dat$model_type)), tolower(backbones))
+  ]
+  
+  # Validate identifiers
+  if (anyNA(dat[, c("question_id", "model_type")]) ||
+      any(trimws(dat$question_id) == "") ||
+      anyNA(difficulty$question_id) ||
+      any(trimws(difficulty$question_id) == "")) {
+    stop("Missing question ID or unrecognized backbone for ",
+         condition_label, ".")
+  }
+  
+  if (anyDuplicated(dat[, c("question_id", "model_type")])) {
+    stop("Duplicate question/backbone combinations for ",
+         condition_label, ".")
+  }
+  
+  if (anyDuplicated(difficulty$question_id)) {
+    stop("Difficulty table must contain only one row per question.")
+  }
+  
+  if (!all(vapply(dat[criteria], is.numeric, logical(1))) ||
+      !is.numeric(difficulty$median_difficulty)) {
+    stop("Response and difficulty scores must be numeric.")
+  }
+  
+  # Match response scores with question-level median difficulty
+  dat$median_difficulty <- difficulty$median_difficulty[
+    match(dat$question_id, difficulty$question_id)
+  ]
+  
+  # Calculate descriptive Spearman correlations
+  results <- do.call(rbind, lapply(backbones, function(backbone) {
+    
+    model_data <- dat[dat$model_type == backbone, ]
+    
+    do.call(rbind, lapply(criteria, function(criterion) {
+      
+      complete <- is.finite(model_data$median_difficulty) &
+        is.finite(model_data[[criterion]])
+      
+      x <- model_data$median_difficulty[complete]
+      y <- model_data[[criterion]][complete]
+      n_pairs <- length(x)
+      
+      # Check that a correlation can be meaningfully calculated
+      if (n_pairs < 3L ||
+          length(unique(x)) < 2L ||
+          length(unique(y)) < 2L) {
+        
+        rho <- NA_real_
+        
+      } else {
+        
+        rho <- stats::cor(x, y, method = "spearman")
+        
+      }
+      
+      data.frame(
+        condition = condition_label,
+        model_type = backbone,
+        criterion = criterion,
+        n_responses = nrow(model_data),
+        n_pairs = n_pairs,
+        n_excluded = sum(!complete),
+        spearman_rho = rho,
+        stringsAsFactors = FALSE
+      )
+    }))
+  }))
+  
+  return(results)
+}
+
+# Calculate correlations separately by condition
+difficulty_correlations_vanilla <- correlate_difficulty(
+  response_scores_primary,
+  difficulty_question,
+  "Vanilla"
+)
+
+difficulty_correlations_rag <- correlate_difficulty(
+  response_scores_rag_primary,
+  difficulty_question,
+  "RAG"
+)
+
+# Export results
+write.csv(
+  difficulty_correlations_vanilla,
+  file.path(path_output, "difficulty_vanilla_correlations.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  difficulty_correlations_rag,
+  file.path(path_output, "difficulty_rag_correlations.csv"),
+  row.names = FALSE
+)
+
+# Heatmap
+# Combine correlation results
+difficulty_correlations_plot <- bind_rows(
+  difficulty_correlations_vanilla,
+  difficulty_correlations_rag
+) %>%
+  mutate(
+    condition = factor(
+      condition,
+      levels = c("Vanilla", "RAG")
+    ),
+    model_type = factor(
+      model_type,
+      levels = c("Gemini", "Claude", "GPT")
+    ),
+    criterion = factor(
+      criterion,
+      levels = c("accuracy", "relevance",
+                 "transparency", "safety"),
+      labels = c("Accuracy", "Relevance",
+                 "Transparency", "Safety")
+    ),
+    rho_label = ifelse(
+      is.na(spearman_rho),
+      "NA",
+      sprintf("%.2f", spearman_rho)
+    )
+  )
+
+# Generate heatmap
+p_difficulty <- ggplot(
+  difficulty_correlations_plot,
+  aes(x = criterion, y = model_type, fill = spearman_rho)
+) +
+  geom_tile(
+    colour = "white",
+    linewidth = 1
+  ) +
+  geom_text(
+    aes(label = rho_label),
+    size = 4,
+    colour = "black"
+  ) +
+  facet_grid(
+    condition ~ .,
+    switch = "y"
+  ) +
+  scale_fill_gradient2(
+    low = "#B2182B",
+    mid = "#FFFFFF",
+    high = "#2166AC",
+    midpoint = 0,
+    limits = c(-1, 1),
+    breaks = c(-1, -0.5, 0, 0.5, 1),
+    name = expression("Spearman's " * rho),
+    na.value = "grey90"
+  ) +
+  labs(
+    x = NULL,
+    y = NULL
+  ) +
+  guides(
+    fill = guide_colourbar(
+      barwidth = grid::unit(8, "cm"),
+      barheight = grid::unit(0.35, "cm"),
+      title.position = "top",
+      title.hjust = 0.5
+    )
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid = element_blank(),
+    panel.spacing = grid::unit(0.5, "cm"),
+    axis.text = element_text(colour = "black"),
+    axis.ticks = element_blank(),
+    strip.placement = "outside",
+    strip.background = element_blank(),
+    strip.text.y.left = element_text(
+      angle = 0,
+      face = "bold",
+      size = 12
+    ),
+    legend.position = "bottom",
+    plot.margin = margin(10, 10, 10, 10)
+  )
+
+print(p_difficulty)
+
+# Export figure
+ggsave(
+  filename = file.path(
+    path_output, "difficulty_correlations_heatmap.png"
+  ),
+  plot = p_difficulty,
+  width = 8,
+  height = 4.5,
+  units = "in",
+  dpi = 600,
+  bg = "white"
+)
