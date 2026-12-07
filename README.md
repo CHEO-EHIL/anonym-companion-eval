@@ -1,6 +1,6 @@
-# Anonymization Copilot: Expert Evaluation
+# Anonymization Companion: Expert Evaluation
 
-R analysis of expert ratings for an anonymization Q&A chatbot in a Canadian privacy context. The script summarizes the question corpus, evaluates vanilla and retrieval-augmented generation (RAG) responses, and compares GPT, Claude, and Gemini model families.
+R analysis of expert ratings for an anonymization Q&A companion in a Canadian privacy context. The script summarizes the question corpus, evaluates vanilla and retrieval-augmented generation (RAG) responses, and compares GPT, Claude, and Gemini model families.
 
 ## Setup
 
